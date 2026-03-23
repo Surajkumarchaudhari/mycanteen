@@ -1,0 +1,104 @@
+.simple-footer {
+  background: #1a1e2b;
+  color: #f0f0f0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  margin-top: 50px;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+
+/* Brand Section */
+.footer-logo {
+  font-size: 22px;
+  font-weight: 600;
+  color: #ff6b35;
+  margin-bottom: 15px;
+}
+
+.footer-text {
+  color: #b0b7c4;
+  line-height: 1.6;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Section Headers */
+.footer-section h4 {
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 15px 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #ff6b35;
+  display: inline-block;
+}
+
+/* Lists */
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-section li {
+  margin-bottom: 10px;
+  color: #b0b7c4;
+  font-size: 14px;
+}
+
+.footer-section a {
+  color: #b0b7c4;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-section a:hover {
+  color: #ff6b35;
+}
+
+/* Bottom Bar */
+.footer-bottom {
+  background: #131722;
+  text-align: center;
+  padding: 15px 20px;
+  border-top: 1px solid #2a2f3a;
+}
+
+.footer-bottom p {
+  color: #b0b7c4;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-content {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    padding: 30px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 30px 20px;
+  }
+  
+  .footer-section {
+    text-align: center;
+  }
+  
+  .footer-section h4 {
+    display: block;
+    text-align: center;
+  }
+}

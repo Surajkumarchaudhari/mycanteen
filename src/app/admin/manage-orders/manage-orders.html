@@ -1,0 +1,119 @@
+<div class="admin-page">
+  <!-- Header with Back Button -->
+  <div class="page-header">
+    <button class="back-btn" (click)="goBack()">
+      <span class="back-icon">←</span>
+      Dashboard
+    </button>
+    <h1>Manage Orders</h1>
+    <div class="live-badge">
+      <span class="live-dot"></span>
+      Live Updates
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon pending">⏳</div>
+      <div class="stat-info">
+        <span class="stat-value">{{getPendingCount()}}</span>
+        <span class="stat-label">Pending</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon preparing">👨‍🍳</div>
+      <div class="stat-info">
+        <span class="stat-value">{{getPreparingCount()}}</span>
+        <span class="stat-label">Preparing</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon completed">✅</div>
+      <div class="stat-info">
+        <span class="stat-value">{{getCompletedCount()}}</span>
+        <span class="stat-label">Completed</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon total">📦</div>
+      <div class="stat-info">
+        <span class="stat-value">{{orders.length}}</span>
+        <span class="stat-label">Total</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filter Tabs -->
+  <div class="filter-tabs">
+    <button class="filter-tab" [class.active]="statusFilter === 'all'" (click)="statusFilter = 'all'">
+      All Orders
+    </button>
+    <button class="filter-tab" [class.active]="statusFilter === 'Pending'" (click)="statusFilter = 'Pending'">
+      Pending
+    </button>
+    <button class="filter-tab" [class.active]="statusFilter === 'Preparing'" (click)="statusFilter = 'Preparing'">
+      Preparing
+    </button>
+    <button class="filter-tab" [class.active]="statusFilter === 'Completed'" (click)="statusFilter = 'Completed'">
+      Completed
+    </button>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-state" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Loading orders...</p>
+  </div>
+
+  <!-- Orders Table -->
+  <div class="table-card" *ngIf="!loading">
+    <div class="table-responsive">
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Item</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of filteredOrders">
+            <td class="order-id">#{{order.id}}</td>
+            <td>
+              <div class="customer-info">
+                <span class="customer-name">{{order.user_name || 'Guest'}}</span>
+              </div>
+            </td>
+            <td class="food-item">{{order.food_name}}</td>
+            <td class="quantity">{{order.quantity}}</td>
+            <td class="total">₹{{order.total_price}}</td>
+            <td>
+              <span class="status-badge" [ngClass]="order.status?.toLowerCase() || 'pending'">
+                {{order.status || 'Pending'}}
+              </span>
+            </td>
+            <td class="actions">
+              <select class="status-select" (change)="updateStatus(order.id, $event)" [value]="order.status">
+                <option value="Pending">⏳ Pending</option>
+                <option value="Preparing">👨‍🍳 Preparing</option>
+                <option value="Completed">✅ Completed</option>
+              </select>
+            </td>
+          </tr>
+          <tr *ngIf="filteredOrders.length === 0">
+            <td colspan="7" class="empty-state">
+              <div class="empty-icon">📦</div>
+              <h3>No orders found</h3>
+              <p>There are no orders with the selected status</p>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

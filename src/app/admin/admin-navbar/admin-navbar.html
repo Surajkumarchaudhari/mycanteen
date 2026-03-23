@@ -1,0 +1,49 @@
+<nav class="admin-navbar">
+  <div class="navbar-container">
+    <!-- Logo -->
+    <div class="navbar-logo" routerLink="/admin/dashboard">
+      <span class="logo-icon">🍔</span>
+      <span class="logo-text">MyCanteen Admin</span>
+    </div>
+
+    <!-- Navigation Links -->
+    <ul class="navbar-links">
+      <li>
+        <a routerLink="/admin/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+          <span class="nav-icon">📊</span>
+          <span class="nav-text">Dashboard</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/admin/add-food" routerLinkActive="active">
+          <span class="nav-icon">➕</span>
+          <span class="nav-text">Add Food</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/admin/manage-food" routerLinkActive="active">
+          <span class="nav-icon">✏️</span>
+          <span class="nav-text">Manage Food</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/admin/manage-orders" routerLinkActive="active">
+          <span class="nav-icon">📦</span>
+          <span class="nav-text">Orders</span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- User Menu -->
+    <div class="user-menu">
+      <div class="user-info">
+        <span class="user-icon">👤</span>
+        <span class="user-name">Admin</span>
+      </div>
+      <button class="logout-btn" (click)="logout()" title="Logout">
+        <span class="logout-icon">🚪</span>
+        <span class="logout-text">Logout</span>
+      </button>
+    </div>
+  </div>
+</nav>

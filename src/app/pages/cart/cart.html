@@ -1,0 +1,59 @@
+<div class="cart-page">
+  <!-- Header -->
+  <div class="cart-header">
+    <h2>🛒 Your Cart</h2>
+    <p *ngIf="cart.length > 0">{{cart.length}} item(s) in your cart</p>
+  </div>
+
+  <!-- Empty Cart -->
+  <div class="empty-cart" *ngIf="cart.length === 0">
+    <div class="empty-icon">🛒</div>
+    <h3>Your cart is empty</h3>
+    <p>Looks like you haven't added anything yet</p>
+    <button class="browse-btn" routerLink="/menu">Browse Menu</button>
+  </div>
+
+  <!-- Cart Items -->
+  <div class="cart-items" *ngIf="cart.length > 0">
+    <div class="cart-item" *ngFor="let item of cart; let i = index">
+      <img 
+        [src]="api + 'uploads/' + item.image" 
+        [alt]="item.name" 
+        (error)="onImgError($event)"
+      >
+      
+      <div class="item-details">
+        <h3>{{item.name}}</h3>
+        <p class="item-price">₹{{item.price}}</p>
+        <div class="item-quantity">
+          <span>Qty: {{item.quantity}}</span>
+        </div>
+      </div>
+
+      <div class="item-total">
+        <p>₹{{item.price * item.quantity}}</p>
+        <button class="remove-btn" (click)="remove(i)" title="Remove item">✕</button>
+      </div>
+    </div>
+
+    <!-- Cart Summary -->
+    <div class="cart-summary">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span>₹{{total}}</span>
+      </div>
+      <div class="summary-row">
+        <span>Delivery</span>
+        <span>Free</span>
+      </div>
+      <div class="summary-row total">
+        <span>Total</span>
+        <span>₹{{total}}</span>
+      </div>
+
+      <button class="order-btn" (click)="placeOrder()">
+        Place Order
+      </button>
+    </div>
+  </div>
+</div>

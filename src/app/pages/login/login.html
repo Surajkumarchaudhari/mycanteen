@@ -1,0 +1,73 @@
+<div class="login-container">
+  <div class="login-box">
+    <!-- Header -->
+    <div class="login-header">
+      <div class="logo">🍔 MyCanteen</div>
+      <h2>Welcome Back!</h2>
+      <p>Please login to continue</p>
+    </div>
+
+    <!-- Toggle Buttons -->
+    <div class="toggle-buttons">
+      <button 
+        class="toggle-btn" 
+        [class.active]="mode === 'user'"
+        (click)="mode = 'user'"
+      >
+        Student
+      </button>
+      <button 
+        class="toggle-btn" 
+        [class.active]="mode === 'admin'"
+        (click)="mode = 'admin'"
+      >
+        Admin
+      </button>
+    </div>
+
+    <!-- Student Login -->
+    <div class="form-group" *ngIf="mode === 'user'">
+      <input 
+        type="email" 
+        placeholder="Email Address"
+        [(ngModel)]="userEmail"
+      >
+      <input 
+        type="password" 
+        placeholder="Password"
+        [(ngModel)]="userPassword"
+      >
+      <button class="login-btn" (click)="userLogin()">
+        Login as Student
+      </button>
+      <p class="register-link">
+        New here? <a routerLink="/register">Create account</a>
+      </p>
+    </div>
+
+    <!-- Admin Login -->
+    <div class="form-group" *ngIf="mode === 'admin'">
+      <input 
+        type="text" 
+        placeholder="Admin Username"
+        [(ngModel)]="adminUsername"
+      >
+      <input 
+        type="password" 
+        placeholder="Admin Password"
+        [(ngModel)]="adminPassword"
+      >
+      <button class="login-btn admin-btn" (click)="adminLogin()">
+        Login as Admin
+      </button>
+    </div>
+
+    <!-- Demo Credentials -->
+    <div class="demo-info" *ngIf="mode === 'user'">
+      <p>Demo: student@college.edu / 123456</p>
+    </div>
+    <div class="demo-info" *ngIf="mode === 'admin'">
+      <p>Demo: admin / admin123</p>
+    </div>
+  </div>
+</div>

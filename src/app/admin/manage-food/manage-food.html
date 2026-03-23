@@ -1,0 +1,181 @@
+<div class="admin-page">
+  <!-- Header -->
+  <div class="page-header">
+    <button class="back-btn" (click)="goBack()">
+      <span class="back-icon">←</span>
+      Dashboard
+    </button>
+    <h1>Manage Food Items</h1>
+    <button class="add-btn" (click)="goToAdd()">
+      <span class="btn-icon">➕</span>
+      Add New Food
+    </button>
+  </div>
+
+  <!-- Quick Test Button (Remove after fixing API) -->
+  <div style="margin-bottom: 20px; text-align: center;">
+    <button class="test-btn" (click)="loadMockData()" *ngIf="errorMessage">
+      Load Sample Data (For Testing)
+    </button>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid" *ngIf="foods.length > 0">
+    <div class="stat-card">
+      <div class="stat-icon">🍔</div>
+      <div class="stat-info">
+        <span class="stat-value">{{foods.length}}</span>
+        <span class="stat-label">Total Items</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🏠</div>
+      <div class="stat-info">
+        <span class="stat-value">{{getHomeCount()}}</span>
+        <span class="stat-label">On Home</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📋</div>
+      <div class="stat-info">
+        <span class="stat-value">{{getMenuCount()}}</span>
+        <span class="stat-label">On Menu</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🔄</div>
+      <div class="stat-info">
+        <span class="stat-value">{{getBothCount()}}</span>
+        <span class="stat-label">On Both</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-section" *ngIf="foods.length > 0">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input 
+        type="text" 
+        placeholder="Search by name or category..." 
+        [(ngModel)]="searchTerm"
+        (input)="filterFoods()"
+      >
+    </div>
+    <div class="filter-options">
+      <select [(ngModel)]="filterDisplay" (change)="filterFoods()" class="filter-select">
+        <option value="all">All Items</option>
+        <option value="home">Home Page</option>
+        <option value="menu">Menu Page</option>
+        <option value="both">Both Pages</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-state" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Loading food items...</p>
+  </div>
+
+  <!-- Error State -->
+  <div class="error-state" *ngIf="errorMessage && !loading">
+    <div class="error-icon">⚠️</div>
+    <h3>{{errorMessage}}</h3>
+    <p class="error-details">Make sure your XAMPP/WAMP is running and the API is working</p>
+    <div class="error-actions">
+      <button class="retry-btn" (click)="loadFoods()">
+        <span class="btn-icon">🔄</span>
+        Retry
+      </button>
+      <button class="mock-btn" (click)="loadMockData()">
+        <span class="btn-icon">📋</span>
+        Load Sample Data
+      </button>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="!loading && !errorMessage && foods.length === 0">
+    <div class="empty-icon">🍔</div>
+    <h3>No food items found</h3>
+    <p>Click the button below to add your first item</p>
+    <button class="add-btn" (click)="goToAdd()">
+      <span class="btn-icon">➕</span>
+      Add First Item
+    </button>
+  </div>
+
+  <!-- Table -->
+  <div class="table-card" *ngIf="foods.length > 0 && !loading">
+    <div class="table-responsive">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Category</th>
+            <th>Display</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let food of filteredFoods">
+            <td class="id-cell">#{{food.id}}</td>
+            <td class="image-cell">
+              <img [src]="api + 'uploads/' + food.image" (error)="onImgError($event)" class="food-thumb">
+            </td>
+            <td>
+              <span *ngIf="!editMode || selectedFood?.id != food.id">{{food.name}}</span>
+              <input *ngIf="editMode && selectedFood?.id == food.id" 
+                     [(ngModel)]="selectedFood.name" 
+                     class="edit-input">
+            </td>
+            <td>
+              <span *ngIf="!editMode || selectedFood?.id != food.id">₹{{food.price}}</span>
+              <input *ngIf="editMode && selectedFood?.id == food.id" 
+                     [(ngModel)]="selectedFood.price" 
+                     type="number"
+                     class="edit-input small">
+            </td>
+            <td>
+              <span *ngIf="!editMode || selectedFood?.id != food.id">
+                <span class="category-badge">{{food.category}}</span>
+              </span>
+              <select *ngIf="editMode && selectedFood?.id == food.id" 
+                      [(ngModel)]="selectedFood.category" 
+                      class="edit-select">
+                <option>Snacks</option>
+                <option>Drinks</option>
+                <option>Burger</option>
+                <option>Pizza</option>
+              </select>
+            </td>
+            <td>
+              <span class="display-badge" [ngClass]="food.display_on || 'menu'">
+                {{food.display_on || 'menu'}}
+              </span>
+            </td>
+            <td class="actions-cell">
+              <div class="action-buttons">
+                <button class="edit-btn" (click)="editFood(food)" 
+                        *ngIf="!editMode || selectedFood?.id != food.id"
+                        title="Edit">✏️</button>
+                <button class="save-btn" (click)="updateFood()" 
+                        *ngIf="editMode && selectedFood?.id == food.id"
+                        title="Save">✅</button>
+                <button class="delete-btn" (click)="deleteFood(food.id)" 
+                        title="Delete">🗑️</button>
+                <button class="cancel-btn" (click)="cancelEdit()" 
+                        *ngIf="editMode && selectedFood?.id == food.id"
+                        title="Cancel">✕</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

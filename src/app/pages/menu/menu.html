@@ -1,0 +1,60 @@
+<div class="menu-page">
+  <div class="menu-header">
+    <h1>📋 Full Menu</h1>
+    <p>Explore all items</p>
+  </div>
+
+  <div class="filters">
+    <input
+      type="text"
+      placeholder="Search food..."
+      [(ngModel)]="searchTerm"
+      (input)="filterItems()"
+    />
+
+    <select [(ngModel)]="selectedCategory" (change)="filterItems()">
+      <option value="all">All</option>
+      <option value="breakfast">Breakfast</option>
+      <option value="lunch">Lunch</option>
+      <option value="snacks">Snacks</option>
+      <option value="beverages">Beverages</option>
+    </select>
+  </div>
+
+  <div class="loading-state" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Loading products...</p>
+  </div>
+
+  <div class="error-state" *ngIf="!loading && errorMessage">
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <div class="food-grid" *ngIf="!loading && filteredFoods.length > 0">
+    <div class="food-card" *ngFor="let food of filteredFoods">
+      <div class="food-image">
+        <img
+          [src]="food.imageUrl"
+          [alt]="food.name"
+          (error)="handleImageError($event)"
+        />
+      </div>
+
+      <div class="food-details">
+        <h3>{{ food.name }}</h3>
+        <p class="category">{{ food.category }}</p>
+        <p class="description">{{ food.description }}</p>
+
+        <div class="price-cart">
+          <span class="price">₹{{ food.price }}</span>
+          <button class="add-btn" (click)="addToCart(food)">Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && filteredFoods.length === 0 && !errorMessage">
+    <p>No items found</p>
+    <button (click)="clearFilters()">Clear Filters</button>
+  </div>
+</div>

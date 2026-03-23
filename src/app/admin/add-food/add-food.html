@@ -1,0 +1,168 @@
+<div class="admin-page">
+  <!-- Header with Back Button -->
+  <div class="page-header">
+    <button class="back-btn" (click)="goBack()">
+      <span class="back-icon">←</span>
+      Dashboard
+    </button>
+    <h1>Add New Food Item</h1>
+    <div class="header-spacer"></div>
+  </div>
+
+  <!-- Success Popup -->
+  <div class="success-popup" *ngIf="successMessage" [@slideInOut]>
+    <span class="success-icon">✅</span>
+    {{successMessage}}
+  </div>
+
+  <!-- Main Form Card -->
+  <div class="form-card">
+    <div class="form-header">
+      <h2>Food Details</h2>
+      <p class="form-subtitle">Fill in the information below to add a new item to your menu</p>
+    </div>
+
+    <form (ngSubmit)="addFood()" #foodForm="ngForm">
+      <div class="form-grid">
+        <!-- Left Column -->
+        <div class="form-left">
+          <div class="form-group">
+            <label>
+              <span class="label-icon">🍔</span>
+              Food Name <span class="required">*</span>
+            </label>
+            <input 
+              type="text" 
+              [(ngModel)]="name" 
+              name="name" 
+              required
+              placeholder="e.g., Chicken Burger"
+              class="form-control"
+            >
+          </div>
+
+          <div class="form-row">
+            <div class="form-group half">
+              <label>
+                <span class="label-icon">💰</span>
+                Price (₹) <span class="required">*</span>
+              </label>
+              <input 
+                type="number" 
+                [(ngModel)]="price" 
+                name="price" 
+                required
+                placeholder="0.00"
+                class="form-control"
+                min="0"
+                step="0.01"
+              >
+            </div>
+
+            <div class="form-group half">
+              <label>
+                <span class="label-icon">📁</span>
+                Category <span class="required">*</span>
+              </label>
+              <select [(ngModel)]="category" name="category" required class="form-control">
+                <option value="" disabled>Select Category</option>
+                <option value="Snacks">🍿 Snacks</option>
+                <option value="Drinks">🥤 Drinks</option>
+                <option value="Burger">🍔 Burger</option>
+                <option value="Pizza">🍕 Pizza</option>
+                <option value="Breakfast">🍳 Breakfast</option>
+                <option value="Lunch">🍱 Lunch</option>
+                <option value="Desserts">🍰 Desserts</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>
+              <span class="label-icon">📝</span>
+              Description
+            </label>
+            <textarea 
+              [(ngModel)]="description" 
+              name="description"
+              placeholder="Describe your food item..."
+              class="form-control"
+              rows="4"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="form-right">
+          <div class="form-group">
+            <label>
+              <span class="label-icon">👁️</span>
+              Display On
+            </label>
+            <div class="display-options">
+              <label class="radio-card">
+                <input type="radio" [(ngModel)]="display_on" name="display_on" value="home">
+                <div class="radio-content">
+                  <span class="radio-icon">🏠</span>
+                  <span class="radio-label">Home Page</span>
+                </div>
+              </label>
+              <label class="radio-card">
+                <input type="radio" [(ngModel)]="display_on" name="display_on" value="menu">
+                <div class="radio-content">
+                  <span class="radio-icon">📋</span>
+                  <span class="radio-label">Menu Page</span>
+                </div>
+              </label>
+              <label class="radio-card">
+                <input type="radio" [(ngModel)]="display_on" name="display_on" value="both">
+                <div class="radio-content">
+                  <span class="radio-icon">🔄</span>
+                  <span class="radio-label">Both Pages</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>
+              <span class="label-icon">🖼️</span>
+              Food Image <span class="required">*</span>
+            </label>
+            <div class="image-upload-area" (click)="fileInput.click()" [class.has-preview]="preview">
+              <input 
+                type="file" 
+                #fileInput
+                (change)="selectImage($event)" 
+                accept="image/*"
+                hidden
+              >
+              <div class="upload-placeholder" *ngIf="!preview">
+                <span class="upload-icon">📤</span>
+                <span class="upload-text">Click to upload image</span>
+                <span class="upload-hint">PNG, JPG, GIF up to 5MB</span>
+              </div>
+              <div class="image-preview" *ngIf="preview">
+                <img [src]="preview" alt="Preview">
+                <button type="button" class="remove-image" (click)="removeImage($event)">✕</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="cancel-btn" (click)="goBack()">Cancel</button>
+        <button 
+          type="submit" 
+          class="submit-btn"
+          [disabled]="!name || !price || !category || !image || isSubmitting"
+        >
+          <span class="btn-icon" *ngIf="!isSubmitting">➕</span>
+          <span class="spinner" *ngIf="isSubmitting"></span>
+          {{ isSubmitting ? 'Adding...' : 'Add Food Item' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

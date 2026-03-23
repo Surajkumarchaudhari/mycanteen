@@ -1,0 +1,40 @@
+<div class="home-page">
+  <div class="hero-section">
+    <h1>🍔 MyCanteen</h1>
+    <p>Fresh food, fast delivery</p>
+  </div>
+
+  <div class="loading-state" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Loading delicious food...</p>
+  </div>
+
+  <div class="error-state" *ngIf="!loading && errorMessage">
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <div class="food-grid" *ngIf="!loading && foods.length > 0">
+    <div class="food-card" *ngFor="let food of foods">
+      <div class="food-image">
+        <img
+          [src]="food.imageUrl"
+          (error)="handleImageError($event)"
+          [alt]="food.name"
+        />
+      </div>
+
+      <div class="food-details">
+        <h3>{{ food.name }}</h3>
+        <p class="description">{{ food.description }}</p>
+        <div class="price-cart">
+          <span class="price">₹{{ food.price }}</span>
+          <button class="add-btn" (click)="addToCart(food)">Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && foods.length === 0 && !errorMessage">
+    <p>No food items available</p>
+  </div>
+</div>

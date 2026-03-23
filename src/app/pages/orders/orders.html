@@ -1,0 +1,55 @@
+<div class="orders-page">
+  <!-- Header -->
+  <div class="orders-header">
+    <h2>📦 My Orders</h2>
+    <p *ngIf="orders.length > 0">{{orders.length}} order(s) found</p>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-orders" *ngIf="orders.length === 0">
+    <div class="empty-icon">📦</div>
+    <h3>No orders yet</h3>
+    <p>Looks like you haven't placed any orders</p>
+    <button class="browse-btn" routerLink="/menu">Browse Menu</button>
+  </div>
+
+  <!-- Orders List -->
+  <div class="orders-list" *ngIf="orders.length > 0">
+    <div class="order-card" *ngFor="let order of orders; let i = index">
+      <div class="order-header">
+        <div class="order-info">
+          <h3>{{order.food_name}}</h3>
+          <span class="order-id">#ORD{{1000 + i}}</span>
+        </div>
+        <span class="status-badge" [ngClass]="order.status?.toLowerCase() || 'pending'">
+          {{order.status || 'Pending'}}
+        </span>
+      </div>
+
+      <div class="order-details">
+        <div class="detail-item">
+          <span class="detail-label">Quantity:</span>
+          <span class="detail-value">{{order.quantity}}</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Total:</span>
+          <span class="detail-value price">₹{{order.total_price}}</span>
+        </div>
+        <div class="detail-item" *ngIf="order.date">
+          <span class="detail-label">Date:</span>
+          <span class="detail-value">{{order.date | date:'mediumDate'}}</span>
+        </div>
+      </div>
+
+      <div class="order-footer" *ngIf="order.status === 'Completed'">
+        <span class="feedback-text">Enjoy your meal! ⭐</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Updates Indicator -->
+  <div class="live-indicator" *ngIf="orders.length > 0">
+    <span class="dot"></span>
+    <span>Updates every 3 seconds</span>
+  </div>
+</div>

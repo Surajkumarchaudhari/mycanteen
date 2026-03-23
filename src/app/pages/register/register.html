@@ -1,0 +1,140 @@
+<div class="register-container">
+  <div class="register-card">
+    <!-- Header -->
+    <div class="register-header">
+      <div class="logo">
+        <span class="logo-icon">🍔</span>
+        <span class="logo-text">MyCanteen</span>
+      </div>
+      <h2>Create Account</h2>
+      <p class="subtitle">Join us for quick & easy ordering</p>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar" *ngIf="step === 2">
+      <div class="progress-fill" [style.width]="'100%'"></div>
+    </div>
+
+    <!-- Step 1: Basic Info -->
+    <div class="form-step" *ngIf="step === 1">
+      <div class="form-group">
+        <label>
+          <span class="label-icon">👤</span>
+          Full Name <span class="required">*</span>
+        </label>
+        <input 
+          type="text" 
+          [(ngModel)]="name" 
+          placeholder="Enter your full name"
+          [class.error]="nameError"
+          (input)="nameError = ''"
+        >
+        <span class="error-message" *ngIf="nameError">{{nameError}}</span>
+      </div>
+
+      <div class="form-group">
+        <label>
+          <span class="label-icon">📧</span>
+          Email Address <span class="required">*</span>
+        </label>
+        <input 
+          type="email" 
+          [(ngModel)]="email" 
+          placeholder="Enter your email"
+          [class.error]="emailError"
+          (input)="emailError = ''"
+        >
+        <span class="error-message" *ngIf="emailError">{{emailError}}</span>
+      </div>
+
+      <div class="form-group">
+        <label>
+          <span class="label-icon">🔒</span>
+          Password <span class="required">*</span>
+        </label>
+        <div class="password-input">
+          <input 
+            [type]="showPassword ? 'text' : 'password'"
+            [(ngModel)]="password" 
+            placeholder="Create password (min. 6 characters)"
+            [class.error]="passwordError"
+            (input)="passwordError = ''"
+          >
+          <button type="button" class="password-toggle" (click)="showPassword = !showPassword">
+            {{showPassword ? '👁️' : '👁️‍🗨️'}}
+          </button>
+        </div>
+        <span class="error-message" *ngIf="passwordError">{{passwordError}}</span>
+        <div class="password-strength" *ngIf="password">
+          <div class="strength-bar" [class.weak]="getPasswordStrength() === 'weak'"
+               [class.medium]="getPasswordStrength() === 'medium'"
+               [class.strong]="getPasswordStrength() === 'strong'"></div>
+          <span class="strength-text">Password strength: {{getPasswordStrength()}}</span>
+        </div>
+      </div>
+
+      <button class="next-btn" (click)="goToStep2()" [disabled]="!isStep1Valid()">
+        Continue <span class="btn-icon">→</span>
+      </button>
+    </div>
+
+    <!-- Step 2: Additional Info -->
+    <div class="form-step" *ngIf="step === 2">
+      <div class="form-group">
+        <label>
+          <span class="label-icon">📱</span>
+          Phone Number
+        </label>
+        <input 
+          type="tel" 
+          [(ngModel)]="phone" 
+          placeholder="Enter your phone number"
+        >
+      </div>
+
+      <div class="form-group">
+        <label>
+          <span class="label-icon">🏠</span>
+          Address
+        </label>
+        <textarea 
+          [(ngModel)]="address" 
+          placeholder="Enter your address"
+          rows="3"
+        ></textarea>
+      </div>
+
+      <div class="form-group checkbox">
+        <label class="checkbox-label">
+          <input type="checkbox" [(ngModel)]="acceptTerms">
+          <span>I accept the <a href="#" class="terms-link">Terms & Conditions</a></span>
+        </label>
+      </div>
+
+      <div class="button-group">
+        <button class="back-btn" (click)="step = 1">
+          <span class="btn-icon">←</span> Back
+        </button>
+        <button class="register-btn" (click)="register()" [disabled]="loading || !acceptTerms">
+          <span *ngIf="!loading">📝 Create Account</span>
+          <span *ngIf="loading" class="loading-spinner"></span>
+          <span *ngIf="loading">Creating account...</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Alternative Options -->
+    <div class="alternative-options">
+      <p class="login-link">
+        Already have an account? 
+        <a routerLink="/login">Login here</a>
+      </p>
+    </div>
+
+    <!-- Success Popup -->
+    <div class="success-popup" *ngIf="showSuccess" [@slideInOut]>
+      <span class="success-icon">✅</span>
+      {{successMessage}}
+    </div>
+  </div>
+</div>

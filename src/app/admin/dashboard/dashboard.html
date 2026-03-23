@@ -1,0 +1,122 @@
+<!-- Admin Navbar -->
+<!-- <app-admin-navbar></app-admin-navbar> -->
+
+<div class="admin-panel">
+  <div class="panel-header">
+    <div class="header-content">
+      <h1>Dashboard</h1>
+      <p class="welcome-text">Welcome back, Admin</p>
+    </div>
+    <div class="date-badge">
+      <span class="date-icon">📅</span>
+      <span>{{currentDate | date:'fullDate'}}</span>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon food-icon">🍔</div>
+      <div class="stat-info">
+        <h3>Total Foods</h3>
+        <div class="stat-value">{{totalFoods}}</div>
+        <span class="stat-label">Menu items</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon order-icon">📦</div>
+      <div class="stat-info">
+        <h3>Total Orders</h3>
+        <div class="stat-value">{{totalOrders}}</div>
+        <span class="stat-label">All time</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon pending-icon">⏳</div>
+      <div class="stat-info">
+        <h3>Pending</h3>
+        <div class="stat-value">{{pendingOrders}}</div>
+        <span class="stat-label">Awaiting</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon today-icon">📆</div>
+      <div class="stat-info">
+        <h3>Today's Orders</h3>
+        <div class="stat-value">{{todayOrders}}</div>
+        <span class="stat-label">{{currentDate | date:'shortDate'}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="quick-actions-section">
+    <h2>Quick Actions</h2>
+    <div class="actions-grid">
+      <div class="action-card" routerLink="/admin/add-food">
+        <div class="action-icon">➕</div>
+        <div class="action-content">
+          <h3>Add Food</h3>
+          <p>Add new food item to menu</p>
+        </div>
+        <span class="action-arrow">→</span>
+      </div>
+
+      <div class="action-card" routerLink="/admin/manage-food">
+        <div class="action-icon">✏️</div>
+        <div class="action-content">
+          <h3>Manage Food</h3>
+          <p>Edit or delete menu items</p>
+        </div>
+        <span class="action-arrow">→</span>
+      </div>
+
+      <div class="action-card" routerLink="/admin/manage-orders">
+        <div class="action-icon">📋</div>
+        <div class="action-content">
+          <h3>Manage Orders</h3>
+          <p>View and update customer orders</p>
+        </div>
+        <span class="action-arrow">→</span>
+      </div>
+
+      <div class="action-card" routerLink="/admin/reports">
+        <div class="action-icon">📊</div>
+        <div class="action-content">
+          <h3>Reports</h3>
+          <p>View sales and analytics</p>
+        </div>
+        <span class="action-arrow">→</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Activity -->
+  <div class="recent-activity-section">
+    <h2>Recent Orders</h2>
+    <div class="activity-table" *ngIf="recentOrders.length > 0; else noActivity">
+      <div class="table-header">
+        <span>Order ID</span>
+        <span>Item</span>
+        <span>Customer</span>
+        <span>Amount</span>
+        <span>Status</span>
+      </div>
+      <div class="table-row" *ngFor="let order of recentOrders">
+        <span>#ORD{{order.id}}</span>
+        <span>{{order.item}}</span>
+        <span>{{order.customer}}</span>
+        <span>₹{{order.amount}}</span>
+        <span><span class="status-badge" [ngClass]="order.status">{{order.status}}</span></span>
+      </div>
+    </div>
+    <ng-template #noActivity>
+      <div class="empty-activity">
+        <p>No recent orders</p>
+      </div>
+    </ng-template>
+  </div>
+</div>
